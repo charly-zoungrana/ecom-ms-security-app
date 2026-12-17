@@ -1,5 +1,6 @@
 package net.zoungrana.inventoryservice.security;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.Customizer;
@@ -15,7 +16,10 @@ import java.util.Arrays;
 
 @Configuration
 @EnableWebSecurity
+@RequiredArgsConstructor
 public class SecurityConfig {
+
+    private final JwtAuthConverter jwtAuthConverter;
 
     @Bean
     SecurityFilterChain chain(HttpSecurity httpSecurity) {
@@ -25,8 +29,9 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .headers(h -> h.frameOptions(f -> f.disable()))
                 .authorizeHttpRequests(ar->ar.requestMatchers("/h2-console/**").permitAll())
+                .authorizeHttpRequests(ar->ar.requestMatchers("/api/products/**").hasAuthority("ADMIN"))
                 .authorizeHttpRequests(ar ->ar.anyRequest().authenticated() )
-                .oauth2ResourceServer(o->o.jwt(Customizer.withDefaults()))
+                .oauth2ResourceServer(o->o.jwt(jt->jt.jwtAuthenticationConverter(jwtAuthConverter)))
                 .build();
     }
 
