@@ -9,6 +9,7 @@ import java.util.List;
 
 @Entity
 @NoArgsConstructor @AllArgsConstructor @Getter @Setter @Builder @ToString
+@Table(name="ORDERS")
 public class Order {
     @Id
     private String id;
