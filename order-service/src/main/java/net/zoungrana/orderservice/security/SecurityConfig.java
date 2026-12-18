@@ -30,7 +30,7 @@ public class SecurityConfig {
                 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .csrf(csrf -> csrf.disable())
                 .headers(h -> h.frameOptions(f -> f.disable()))
-                .authorizeHttpRequests(ar->ar.requestMatchers("/h2-console/**","/api/orders/**").permitAll())
+                .authorizeHttpRequests(ar->ar.requestMatchers("/h2-console/**").permitAll())
                 //.authorizeHttpRequests(ar->ar.requestMatchers("/api/products/**").hasAuthority("ADMIN"))
                 .authorizeHttpRequests(ar ->ar.anyRequest().authenticated() )
                 .oauth2ResourceServer(o->o.jwt(jt->jt.jwtAuthenticationConverter(jwtAuthConverter)))
