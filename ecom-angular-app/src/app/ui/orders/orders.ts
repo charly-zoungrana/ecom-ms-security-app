@@ -1,5 +1,6 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { OrderService } from '../../services/order-service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-orders',
@@ -9,7 +10,7 @@ import { OrderService } from '../../services/order-service';
 })
 export class Orders implements OnInit{
   orders = signal<any[]>([]);
-  constructor(private orderService:OrderService){}
+  constructor(private orderService:OrderService,private router:Router){}
 
   ngOnInit() {
     this.orderService.getAllOrders().subscribe(
@@ -22,5 +23,9 @@ export class Orders implements OnInit{
         }
       }
     )
+  }
+
+  getOrderDetails(o: any) {
+    this.router.navigate(['/order-details', o.id]);
   }
 }

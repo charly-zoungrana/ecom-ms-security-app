@@ -10,7 +10,4 @@ export class OrderService {
     return this.httpClient.get(`${this.baseUrl}/orders`)
   }
 
-  getOrderById(id:string){
-    return this.httpClient.get(`${this.baseUrl}/orders/${id}`)
-  }
 }
