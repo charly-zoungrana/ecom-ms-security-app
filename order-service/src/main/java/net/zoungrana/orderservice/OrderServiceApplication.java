@@ -32,7 +32,7 @@ public class OrderServiceApplication {
                            InventoryRestClient inventoryRestClient
                            ){
         return args -> {
-            List<Product> allProducts = inventoryRestClient.getAllProducts();
+            List<String> productsIds = List.of("P1","P2","P3");
             for (int i = 0; i < 5; i++) {
                 Order order = Order.builder()
                         .id(UUID.randomUUID().toString())
@@ -40,17 +40,15 @@ public class OrderServiceApplication {
                         .state(OrderState.PENDING)
                         .build();
                 Order savedOrder = orderRepository.save(order);
-
-                allProducts.forEach(p->{
+                productsIds.forEach(pId->{
                     ProductItem productItem = ProductItem.builder()
-                            .productId(p.getId())
+                            .productId(pId)
                             .quantity(new Random().nextInt(20))
-                            .price(p.getPrice())
+                            .price(Math.random()*6000+100)
                             .order(savedOrder)
                             .build();
                     productItemRepository.save(productItem);
                 });
-
             }
 
         };

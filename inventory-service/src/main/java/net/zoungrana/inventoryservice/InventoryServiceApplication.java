@@ -8,7 +8,6 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 
 import java.util.List;
-import java.util.UUID;
 
 @SpringBootApplication
 public class InventoryServiceApplication {
@@ -19,19 +18,25 @@ public class InventoryServiceApplication {
 
     @Bean
     CommandLineRunner init(ProductRepository productRepository) {
-        return args -> {
-            List.of("Computer","Smartphone","Printer")
-                    .forEach(
-                            (name) -> productRepository.save(
-                                    Product.builder()
-                                            .id(UUID.randomUUID().toString())
-                                            .name(name)
-                                            .price(2000+Math.random()*1000)
-                                            .quantity(10+ (int) (Math.random() * 500))
-                                            .build()
-                            )
-                    );
-        };
+
+            return new CommandLineRunner() {
+                @Override
+                public void run(String... args) throws Exception {
+                    int i=0;
+                    for(String name:List.of("Computer","Smartphone","Printer")){
+                        productRepository.save(
+                                Product.builder()
+                                        .id("P"+i)
+                                        .name(name)
+                                        .price(2000+Math.random()*1000)
+                                        .quantity(10+ (int) (Math.random() * 500))
+                                        .build()
+                        );
+                        i++;
+                    }
+
+                };
+            };
     }
 
 }

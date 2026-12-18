@@ -20,7 +20,13 @@ public class OrderRestController {
 
     @GetMapping("/orders")
     List<Order> getAllOrders(){
-        return orderRepository.findAll();
+        List<Order> allOrders = orderRepository.findAll();
+        allOrders.forEach(o->{
+            o.getProductItems().forEach(pi->{
+                pi.setProduct(inventoryRestClient.getProductById(pi.getProductId()));
+            });
+        });
+        return allOrders;
     }
 
     @GetMapping("/orders/{id}")
