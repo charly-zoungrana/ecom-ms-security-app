@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 190" role="img" aria-labelledby="title desc">
+  <title id="title">E-commerce sécurisé</title>
+  <desc id="desc">Bannière du projet de microservices et de frontend Angular.</desc>
+  <rect width="960" height="190" rx="14" fill="#18252e"/>
+  <g fill="none" stroke="#78919e" stroke-width="1.4" opacity=".62">
+    <path d="M635 190 742 76 850 126 960 25M742 76 795 0M850 126 902 190M850 126 960 151M742 76 697 0"/>
+    <circle cx="742" cy="76" r="5" fill="#18252e"/><circle cx="850" cy="126" r="5" fill="#18252e"/>
+  </g>
+  <text x="44" y="50" fill="#a8bbc4" font-family="Arial, sans-serif" font-size="13" letter-spacing="3">MICROSERVICES · SÉCURITÉ</text>
+  <text x="42" y="108" fill="#f0f4f5" font-family="Arial, sans-serif" font-size="45" font-weight="700">E-commerce sécurisé</text>
+  <text x="44" y="147" fill="#c4d1d6" font-family="Arial, sans-serif" font-size="19">Spring Boot · Angular · Keycloak</text>
+</svg>

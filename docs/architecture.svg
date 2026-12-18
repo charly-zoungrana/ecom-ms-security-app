@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-labelledby="title desc">
+  <title id="title">Architecture du projet</title>
+  <desc id="desc">Angular communique avec Keycloak et les deux services. Order Service appelle Inventory Service avec OpenFeign.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#607986"/></marker>
+  </defs>
+  <rect width="960" height="300" rx="12" fill="#f2f5f6"/>
+  <g fill="none" stroke="#607986" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M232 121 H285 V62 H360"/>
+    <path d="M232 157 H307 V182 H360"/>
+    <path d="M580 182 H720"/>
+    <path d="M132 182 V265 H825 V218"/>
+  </g>
+  <g fill="#fff" stroke="#a5b5bd" stroke-width="1.5">
+    <rect x="32" y="102" width="200" height="80" rx="9"/>
+    <rect x="360" y="24" width="220" height="76" rx="9"/>
+    <rect x="360" y="146" width="220" height="72" rx="9"/>
+    <rect x="720" y="146" width="210" height="72" rx="9"/>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#233640" text-anchor="middle" font-size="19" font-weight="700">
+    <text x="132" y="134">Angular</text><text x="470" y="55">Keycloak</text>
+    <text x="470" y="176">Order Service</text><text x="825" y="176">Inventory Service</text>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#526975" text-anchor="middle" font-size="14">
+    <text x="132" y="157">Interface web</text><text x="470" y="78">Identité et rôles</text>
+    <text x="470" y="199">Commandes · H2</text><text x="825" y="199">Produits · H2</text>
+    <text x="308" y="48">OIDC</text><text x="271" y="149">JWT</text>
+    <text x="650" y="169">OpenFeign</text><text x="480" y="256">API produits · JWT</text>
+  </g>
+</svg>
